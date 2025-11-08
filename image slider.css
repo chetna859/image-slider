@@ -1,0 +1,79 @@
+/* layout */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #111;
+  font-family: system-ui, sans-serif;
+}
+
+/* slider container */
+.slider {
+  position: relative;
+  width: min(90vw, 600px);
+  aspect-ratio: 3 / 2;      /* keeps a 3:2 box */
+  overflow: hidden;
+  border-radius: 1rem;
+  box-shadow: 0 0 20px rgba(0, 0, 0, .6);
+}
+
+/* slide track */
+.slides {
+  height: 100%;
+  display: flex;
+  transition: transform .6s ease;
+}
+
+/* single slide (image) */
+.slide {
+  flex: 0 0 100%;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+/* arrows */
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, .4);
+  border: none;
+  padding: .6rem 1rem;
+  color: #fff;
+  font-size: 1.6rem;
+  cursor: pointer;
+  user-select: none;
+  border-radius: .3rem;
+}
+.prev { left: .5rem; }
+.next { right: .5rem; }
+.nav:hover { background: rgba(0, 0, 0, .6); }
+
+/* dots */
+.dots {
+  position: absolute;
+  bottom: .8rem;
+  width: 100%;
+  text-align: center;
+}
+.dots button {
+  width: .8rem;
+  height: .8rem;
+  margin: 0 .3rem;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,.4);
+  cursor: pointer;
+}
+.dots button.active,
+.dots button:hover { background: #fff; }
